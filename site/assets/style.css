@@ -507,6 +507,17 @@ nav a {
   color: var(--text);
 }
 
+.article-header .article-meta {
+  margin-bottom: 1.25rem;
+  color: var(--quiet);
+  font-size: 0.95rem;
+}
+
+.article-body h2 {
+  margin-top: 2.5rem;
+  font-size: 1.5rem;
+}
+
 .article-footer {
   padding-bottom: 5rem;
 }
