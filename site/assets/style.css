@@ -498,6 +498,7 @@ nav a {
 .article-body p {
   margin-bottom: 1.5rem;
   font-size: 1.12rem;
+  color: var(--text);
 }
 
 .article-body .placeholder-copy {
@@ -516,6 +517,26 @@ nav a {
 .article-body h2 {
   margin-top: 2.5rem;
   font-size: 1.5rem;
+}
+
+.article-body figure {
+  margin: 0.5rem 0 2rem;
+  padding: 1.25rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.article-body figure img {
+  width: 100%;
+  height: auto;
+  border-radius: calc(var(--radius) - 0.5rem);
+}
+
+.article-body figcaption {
+  margin-top: 1rem;
+  color: var(--quiet);
+  font-size: 0.9rem;
 }
 
 .article-footer {

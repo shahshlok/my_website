@@ -19,6 +19,7 @@
 
 - [Blog](https://shahshlok.com/blog/): Notes on AI research, building software, and ideas in progress.
 - [What changes when you change just one thing?](https://shahshlok.com/blog/what-changes-when-one-thing-changes/): Published essay on the Donation Bet value-leakage study. Flipping the donation direction moved ten models' estimates, and impartiality claims in their reasoning predicted nothing.
+- [Model Forensics SPAR take-home write-up](https://docs.google.com/document/d/1hfsMzoOixDfeRprlN4hz7UZD2N5J5Wk1DWjwoiWWDME/edit?usp=sharing): Full Google Doc write-up of the value-leakage take-home for Aditya Singh.
 
 ## Notes for agents
 
