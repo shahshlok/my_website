@@ -3,7 +3,7 @@
 Run from the repo root after editing any page:
     uv run --with markdownify --with beautifulsoup4 python tools/markdown.py
 
-Only <main> is converted. Anything aria-hidden (the ASCII art) is dropped, so agents
+Only <main> is converted, plus the footer contact links. Anything aria-hidden (the ASCII art) is dropped, so agents
 get the same facts a screen reader does.
 """
 
@@ -40,7 +40,14 @@ def convert(page: Path) -> str:
     canonical = soup.find("link", rel="canonical")
     url = canonical["href"] if canonical else ORIGIN + "/" + str(page.relative_to(SITE).parent) + "/"
     description = soup.find("meta", attrs={"name": "description"})
+    for th in main.select("table.logbook th"):  # "Aircraft: BlueDot Impact" misleads agents
+        if th.get_text(strip=True).lower() == "aircraft":
+            th.string = "WITH"
     body = markdownify(str(main), heading_style="ATX", bullets="-", strip=["time"])
+    footer = soup.find("footer")
+    if footer and footer.find("p"):  # contact links live outside <main>
+        links = [f"- [{a.get_text(strip=True)}]({a['href']})" for a in footer.find("p").find_all("a")]
+        body += "\n\n## Contact\n\n" + "\n".join(links)
     body = re.sub(r"\]\(/", f"]({ORIGIN}/", body)  # absolute links travel better
     body = re.sub(r"[ \t]+\n", "\n", body)
     body = re.sub(r"\n{3,}", "\n\n", body).strip()

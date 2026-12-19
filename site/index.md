@@ -9,9 +9,6 @@ answers. Usually that means changing one detail, holding everything
 else still, and watching what moves (often the thing that
 shouldn’t).
 
-I’m looking for research engineering and evals work, in Toronto or
-remote.
-
 ![Shlok Shah smiling, wearing a sweater, in a snowy forest](https://shahshlok.com/assets/images/shlok-shah-headshot.jpg)
 
 ## Some things about me
@@ -47,7 +44,7 @@ remote.
    programs that worked fine.
 3. Aug 2026
 
-   ### [Value leakage in LLM reasoning](https://shahshlok.com/blog/what-changes-when-one-thing-changes/)
+   ### [Is the reasoning lying, or just incomplete?](https://shahshlok.com/blog/what-changes-when-one-thing-changes/)
 
    Independent ·
    [code](https://github.com/shahshlok/value-leakage)
@@ -66,7 +63,7 @@ remote.
 
 Kept the way I keep my flying log: what, where, and anything worth a remark.
 
-| DATE | AIRCRAFT | REMARKS |
+| DATE | WITH | REMARKS |
 | --- | --- | --- |
 | 2026-08 | Independent | [Donation Bet value-leakage study](https://shahshlok.com/blog/what-changes-when-one-thing-changes/): 1,000 reasoning traces across ten models, 294 reasoning and answer pairs read by hand. |
 | 2026-07 | BlueDot Impact | Technical AI Safety course. |
@@ -78,3 +75,11 @@ Kept the way I keep my flying log: what, where, and anything worth a remark.
 | 2022-09 | UBC Okanagan | Started Computer Science, in Kelowna. |
 | 2021-01 | Cessna 172 | FAA private pilot licence, January to April 2021. Before my driver’s licence (I’m told that’s the wrong order). |
 | 2020-10 | Paraglider | Learned to paraglide. |
+
+## Contact
+
+- [hi@shahshlok.com](mailto:hi@shahshlok.com)
+- [Google Scholar](https://scholar.google.ca/citations?user=i655dpoAAAAJ)
+- [GitHub](https://github.com/shahshlok)
+- [LinkedIn](https://www.linkedin.com/in/shloktejasshah/)
+- [ORCID](https://orcid.org/0009-0000-8404-3216)

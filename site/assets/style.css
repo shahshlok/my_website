@@ -374,11 +374,6 @@ pre {
   line-height: 1.45;
 }
 
-.hero .seeking {
-  max-width: 34rem;
-  color: var(--muted);
-}
-
 .portrait {
   width: clamp(14rem, 24vw, 19rem);
   aspect-ratio: 4 / 5;

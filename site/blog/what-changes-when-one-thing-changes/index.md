@@ -202,3 +202,11 @@ and the Donation Bet task comes from the
 [value leakage paper](https://arxiv.org/abs/2607.14345).
 
 [← All writing](https://shahshlok.com/blog/)
+
+## Contact
+
+- [hi@shahshlok.com](mailto:hi@shahshlok.com)
+- [Google Scholar](https://scholar.google.ca/citations?user=i655dpoAAAAJ)
+- [GitHub](https://github.com/shahshlok)
+- [LinkedIn](https://www.linkedin.com/in/shloktejasshah/)
+- [ORCID](https://orcid.org/0009-0000-8404-3216)

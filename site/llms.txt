@@ -13,7 +13,7 @@ Every page has a Markdown copy at the same path ending in `index.md`. Prefer tho
 
 - [Do LLM Student Models Track the Student or the Situation?](https://doi.org/10.1145/3795867.3830982): first author, with Abdallah Mohamed. SIGCSE Virtual 2026 (ACM). Without process history, model predictions for matched students agreed 0.92; the students' real next submissions agreed 0.40. [PDF](https://shahshlok.com/assets/papers/identity-perturbation-sigcse-2026.pdf), [code](https://github.com/shahshlok/llm-student-identity-perturbation).
 - [Towards Belief Attribution with Instructor-Facing LLMs](https://shahshlok.com/assets/papers/belief-attribution-icl-2026.pdf): first author, with Abdallah Mohamed. ICL 2026. 1,200 synthetic Java submissions with 18 misconceptions; best setup reached 87% recall at 85% specificity; most errors were invented bugs in correct programs. [Code](https://github.com/shahshlok/belief-attribution-tracer).
-- [Value leakage in LLM reasoning](https://shahshlok.com/blog/what-changes-when-one-thing-changes/index.md) (August 2026, independent): flipping which side of a bet helped a good cause moved nine models' estimates 15.5% toward the preferred side; traces promising impartiality moved 14.1%. [Code](https://github.com/shahshlok/value-leakage).
+- [Is the reasoning lying, or just incomplete?](https://shahshlok.com/blog/what-changes-when-one-thing-changes/index.md) (August 2026, independent): flipping which side of a bet helped a good cause moved nine models' estimates 15.5% toward the preferred side; traces promising impartiality moved 14.1%. [Code](https://github.com/shahshlok/value-leakage).
 
 ## Other work
 
