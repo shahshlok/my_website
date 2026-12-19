@@ -436,7 +436,7 @@ pre {
 .logbook {
   width: 100%;
   border-collapse: collapse;
-  font-size: 16px;
+  font-size: 1em;
   font-variant-numeric: tabular-nums;
 }
 
@@ -470,7 +470,7 @@ pre {
 
 .logbook td:first-child {
   font-family: var(--mono);
-  font-size: 15px;
+  font-size: 0.9em;
   color: var(--accent);
 }
 
@@ -608,9 +608,6 @@ pre[role="img"] {
     font-size: 15px;
   }
 
-  .logbook {
-    font-size: 16px;
-  }
 
   .article h1 {
     font-size: 27px;
