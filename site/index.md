@@ -11,11 +11,7 @@ shouldn’t).
 
 ![Shlok Shah smiling, wearing a sweater, in a snowy forest](https://shahshlok.com/assets/images/shlok-shah-headshot.jpg)
 
-## Some things about me
-
-- I grew up in Ahmedabad, studied in Kelowna, and moved to Toronto in December 2026.
-- I fly small planes, paraglide and kiteboard, so a lot of my weekends are negotiations with the wind.
-- I speak English, Gujarati and Hindi (and enough Lua to write a Neovim plugin).
+![Shlok climbing into a small plane on the ramp at sunset, under an orange sky](https://shahshlok.com/assets/images/sunset-plane.jpg)
 
 ## Research
 
@@ -50,9 +46,10 @@ shouldn’t).
    Independent ·
    [code](https://github.com/shahshlok/value-leakage)
 
-   Flipping which side of a bet helped a good cause moved nine models’
-   estimates 15.5% toward the side they preferred. Traces that promised
-   to be impartial moved almost as much (14.1%).
+   Ask a model how many black spots are on all the giraffes alive today,
+   then tell it a donation rides on the answer. The giraffes don’t care.
+   All nine models did. (15.5% toward the good cause on average, and
+   nearly as much in the traces that promised to be fair.)
 
 ## Some things I’ve found
 
@@ -64,7 +61,7 @@ shouldn’t).
 
 Kept the way I keep my flying log: what, where, and anything worth a remark.
 
-| DATE | WITH | REMARKS |
+| DATE | With | REMARKS |
 | --- | --- | --- |
 | 2026-08 | Independent | [Donation Bet value-leakage study](https://shahshlok.com/blog/what-changes-when-one-thing-changes/): 1,000 reasoning traces across ten models, 294 reasoning and answer pairs read by hand. |
 | 2026-07 | BlueDot Impact | Technical AI Safety course. |
@@ -76,6 +73,12 @@ Kept the way I keep my flying log: what, where, and anything worth a remark.
 | 2022-09 | UBC Okanagan | Started Computer Science, in Kelowna. |
 | 2021-01 | Cessna 172 | FAA private pilot licence, January to April 2021. Before my driver’s licence (I’m told that’s the wrong order). |
 | 2020-10 | Paraglider | Learned to paraglide. |
+
+## Some things about me
+
+- I grew up in Ahmedabad, studied in Kelowna, and moved to Toronto in December 2026.
+- I fly small planes, paraglide and kiteboard, so a lot of my weekends are negotiations with the wind.
+- I speak English, Gujarati and Hindi (and enough Lua to write a Neovim plugin).
 
 ## Contact
 

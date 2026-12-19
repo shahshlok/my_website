@@ -42,7 +42,7 @@ def convert(page: Path) -> str:
     description = soup.find("meta", attrs={"name": "description"})
     for th in main.select("table.logbook th"):  # "Craft: BlueDot Impact" misleads agents
         if th.get_text(strip=True).lower() in ("aircraft", "craft"):
-            th.string = "WITH"
+            th.string = "With"
     body = markdownify(str(main), heading_style="ATX", bullets="-", strip=["time"])
     footer = soup.find("footer")
     if footer and footer.find("p"):  # contact links live outside <main>

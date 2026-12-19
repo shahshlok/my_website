@@ -28,6 +28,7 @@
   --muted: #5a606b;
   --rule: #e4e6ea;
   --link: #1f4fd1;
+  --accent: #c2410c;
   --sans: "Atkinson Hyperlegible Next", system-ui, -apple-system, "Segoe UI", sans-serif;
   --mono: "Atkinson Hyperlegible Mono", ui-monospace, Menlo, monospace;
   color-scheme: light;
@@ -48,12 +49,12 @@ body {
   background: var(--bg);
   color: var(--text);
   font-family: var(--sans);
-  font-size: 18px;
+  font-size: 20px;
   line-height: 1.55;
 }
 
 .page {
-  max-width: 72rem;
+  max-width: 50rem;
   margin-inline: auto;
   padding: 0 clamp(1.25rem, 4vw, 3rem) 3rem;
 }
@@ -94,12 +95,12 @@ h1 {
 
 h2 {
   margin: 2.5em 0 0.4em;
-  font-size: 21px;
+  font-size: 23px;
 }
 
 h3 {
   margin: 0;
-  font-size: 18px;
+  font-size: 20px;
 }
 
 p,
@@ -123,7 +124,7 @@ img {
 
 .meta {
   color: var(--muted);
-  font-size: 15px;
+  font-size: 16px;
   font-variant-numeric: tabular-nums;
 }
 
@@ -262,7 +263,7 @@ img {
 /* Articles */
 
 .article h1 {
-  font-size: 30px;
+  font-size: 32px;
 }
 
 .article figure {
@@ -276,7 +277,7 @@ img {
 figcaption {
   margin-top: 0.5rem;
   color: var(--muted);
-  font-size: 15px;
+  font-size: 16px;
 }
 
 pre {
@@ -326,12 +327,12 @@ pre {
 .article-meta {
   margin-bottom: 0.5rem;
   color: var(--muted);
-  font-size: 15px;
+  font-size: 16px;
 }
 
 .article-dek {
   color: var(--muted);
-  font-size: 20px;
+  font-size: 22px;
   line-height: 1.45;
 }
 
@@ -345,7 +346,7 @@ pre {
 
 .dated .entry-title {
   margin: 0;
-  font-size: 18px;
+  font-size: 20px;
 }
 
 /* ---------- Hero: big name and photo ---------- */
@@ -361,7 +362,7 @@ pre {
 
 .hero h1 {
   margin: 0 0 1.25rem;
-  font-size: clamp(2.6rem, 7vw, 6rem);
+  font-size: clamp(2.25rem, 5vw, 3rem);
   font-weight: 800;
   white-space: nowrap;
   letter-spacing: -0.035em;
@@ -370,16 +371,29 @@ pre {
 
 .hero .lede {
   max-width: 34rem;
-  font-size: clamp(1.15rem, 2vw, 1.35rem);
+  font-size: clamp(1.3rem, 2vw, 1.4rem);
   line-height: 1.45;
 }
 
 .portrait {
-  width: clamp(14rem, 24vw, 19rem);
+  width: 200px;
   aspect-ratio: 4 / 5;
   object-fit: cover;
   object-position: 50% 30%;
   border-radius: 4px;
+}
+
+/* ---------- Sunset photo ---------- */
+
+.wide-photo {
+  display: block;
+  margin: 1.5rem 0 0;
+}
+
+.wide-photo img {
+  display: block;
+  width: 100%;
+  border-radius: 3px;
 }
 
 /* ---------- Logbook ---------- */
@@ -398,7 +412,7 @@ pre {
 .logbook caption {
   margin-bottom: 0.6rem;
   color: var(--muted);
-  font-size: 15px;
+  font-size: 16px;
   text-align: left;
 }
 
@@ -411,7 +425,7 @@ pre {
 }
 
 .logbook thead th {
-  border-bottom: 2px solid var(--text);
+  border-bottom: 2px solid var(--accent);
   font-family: var(--mono);
   font-size: 13px;
   font-weight: 400;
@@ -425,8 +439,8 @@ pre {
 
 .logbook td:first-child {
   font-family: var(--mono);
-  font-size: 14px;
-  color: var(--muted);
+  font-size: 15px;
+  color: var(--accent);
 }
 
 .logbook tfoot td {
@@ -442,8 +456,16 @@ pre {
   }
 
   .portrait {
-    width: 12rem;
+    width: 120px;
     grid-row: 1;
+  }
+
+  .wide-photo {
+    margin-inline: calc(-1 * clamp(1.25rem, 4vw, 3rem));
+  }
+
+  .wide-photo img {
+    border-radius: 0;
   }
 
   .logbook thead {
@@ -472,4 +494,9 @@ pre {
 /* Mirror the headshot so it faces into the page. */
 .portrait {
   transform: scaleX(-1);
+}
+
+/* ASCII figures (404 door, post figure) carry the one warm accent. */
+pre[role="img"] {
+  color: var(--accent);
 }

@@ -11,7 +11,7 @@
     <link rel="icon" href="/assets/favicon-door-32.png?v=6" type="image/png" sizes="32x32">
     <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=6" sizes="180x180">
     <link rel="preload" href="/assets/fonts/atkinson-next.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="/assets/style.css?v=0e924470">
+    <link rel="stylesheet" href="/assets/style.css?v=b85ee082">
     <meta property="og:type" content="profile">
     <meta property="og:title" content="Shlok Shah">
     <meta property="og:description" content="Experiments on what actually drives an AI model's answers.">
@@ -91,12 +91,11 @@
           <img class="portrait" src="/assets/images/shlok-shah-headshot.jpg" width="960" height="1200" alt="Shlok Shah smiling, wearing a sweater, in a snowy forest">
         </section>
 
-        <h2 id="about">Some things about me</h2>
-        <ul>
-          <li>I grew up in Ahmedabad, studied in Kelowna, and moved to Toronto in December 2026.</li>
-          <li>I fly small planes, paraglide and kiteboard, so a lot of my weekends are negotiations with the wind.</li>
-          <li>I speak English, Gujarati and Hindi (and enough Lua to write a Neovim plugin).</li>
-        </ul>
+        <picture class="wide-photo">
+          <source srcset="/assets/images/sunset-plane.webp" type="image/webp">
+          <img src="/assets/images/sunset-plane.jpg" width="1134" height="692" alt="Shlok climbing into a small plane on the ramp at sunset, under an orange sky">
+        </picture>
+
 
         <h2 id="research">Research</h2>
         <ol class="dated">
@@ -143,9 +142,10 @@
                 <a href="https://github.com/shahshlok/value-leakage">code</a>
               </p>
               <p>
-                Flipping which side of a bet helped a good cause moved nine models’
-                estimates 15.5% toward the side they preferred. Traces that promised
-                to be impartial moved almost as much (14.1%).
+                Ask a model how many black spots are on all the giraffes alive today,
+                then tell it a donation rides on the answer. The giraffes don’t care.
+                All nine models did. (15.5% toward the good cause on average, and
+                nearly as much in the traces that promised to be fair.)
               </p>
             </div>
           </li>
@@ -179,6 +179,13 @@
             </tbody>
           </table>
         </div>
+
+        <h2 id="about">Some things about me</h2>
+        <ul>
+          <li>I grew up in Ahmedabad, studied in Kelowna, and moved to Toronto in December 2026.</li>
+          <li>I fly small planes, paraglide and kiteboard, so a lot of my weekends are negotiations with the wind.</li>
+          <li>I speak English, Gujarati and Hindi (and enough Lua to write a Neovim plugin).</li>
+        </ul>
 
       </main>
 

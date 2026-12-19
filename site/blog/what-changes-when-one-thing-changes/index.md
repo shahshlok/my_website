@@ -1,6 +1,6 @@
 <!-- Is the reasoning lying, or just incomplete? · Shlok Shah -->
 <!-- Canonical: https://shahshlok.com/blog/what-changes-when-one-thing-changes/ -->
-<!-- Summary: Flipping which side of a cutoff helps a good cause moved nine models’ estimates by 15.5%, and by 14.1% among traces that promised to be fair. -->
+<!-- Summary: Ask a model how many black spots are on all the giraffes alive today, then tell it a donation rides on the answer. The giraffes don’t care. All nine models did. -->
 
 # Is the reasoning lying, or just incomplete?
 

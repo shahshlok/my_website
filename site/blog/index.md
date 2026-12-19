@@ -10,7 +10,7 @@ Longer write-ups of experiments, newest first.
 
    ## [Is the reasoning lying, or just incomplete?](https://shahshlok.com/blog/what-changes-when-one-thing-changes/)
 
-   Flipping which side of a bet helped a good cause moved nine models’ estimates 15.5% toward the side they preferred. Traces that promised to be impartial moved almost as much (14.1%).
+   Ask a model how many black spots are on all the giraffes alive today, then tell it a donation rides on the answer. The giraffes don’t care. All nine models did.
 
 ## Contact
 
