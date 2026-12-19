@@ -4,10 +4,9 @@
 
 # Shlok Shah
 
-I run experiments to find out what actually drives an AI model’s
-answers. Usually that means changing one detail, holding everything
-else still, and watching what moves (often the thing that
-shouldn’t).
+I learned to fly before I learned to drive (odd order, I know).
+These days I try to keep my feet on the ground, and spend most of
+my time with LLMs that don’t.
 
 ![Shlok Shah smiling, wearing a sweater, in a snowy forest](https://shahshlok.com/assets/images/shlok-shah-headshot.jpg)
 
@@ -75,7 +74,7 @@ Kept the way I keep my flying log: what, where, and anything worth a remark.
 | 2025-07 | [vim-coach.nvim](https://github.com/shahshlok/vim-coach.nvim) | A Neovim plugin that explains when to use each Vim command. About 120 stars. |
 | 2025-06 | DXFactor | GenAI intern. Built the team’s eval harness: 24 synthetic personas, five scenarios, an LLM judge over 300+ multi-turn runs (about 80% less manual QA). |
 | 2022-09 | UBC Okanagan | Started Computer Science, in Kelowna. |
-| 2021-01 | Cessna 172 | FAA private pilot licence, January to April 2021. Before my driver’s licence (I’m told that’s the wrong order). |
+| 2021-01 | Cessna 172 | FAA private pilot licence, January to April 2021. |
 | 2020-10 | Paraglider | Learned to paraglide. |
 
 ## Contact
