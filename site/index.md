@@ -13,8 +13,9 @@ shouldn’t).
 
 ## Some things about me
 
-- I live in Toronto.
-- Besides planes, I paraglide and kiteboard, so a lot of my weekends are negotiations with the wind.
+- I grew up in Ahmedabad, studied in Kelowna, and moved to Toronto in December 2026.
+- I fly small planes, paraglide and kiteboard, so a lot of my weekends are negotiations with the wind.
+- I speak English, Gujarati and Hindi (and enough Lua to write a Neovim plugin).
 
 ## Research
 
