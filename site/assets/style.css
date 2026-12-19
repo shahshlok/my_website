@@ -396,12 +396,12 @@ pre {
   font-size: clamp(2.25rem, 5vw, 3rem);
   font-weight: 800;
   white-space: nowrap;
-  letter-spacing: -0.035em;
+  letter-spacing: -0.01em;
   line-height: 0.92;
 }
 
 .hero .lede {
-  max-width: 34rem;
+  max-width: 40rem;
   font-size: clamp(1.3rem, 2vw, 1.4rem);
   line-height: 1.45;
 }
@@ -678,3 +678,40 @@ pre[role="img"] {
 .article details li {
   margin-bottom: 0.6rem;
 }
+
+/* ---------- SVG diagrams (inherit theme colours) ---------- */
+
+.diagram-figure svg {
+  display: block;
+  width: 100%;
+  max-width: 40rem;
+  height: auto;
+  margin-inline: auto;
+}
+
+.diagram text { font-family: var(--sans, inherit); }
+.diagram .box { fill: var(--bg); stroke: var(--rule); stroke-width: 1.5; }
+.diagram .key { stroke: var(--accent); stroke-width: 2.5; }
+.diagram .bad { stroke: var(--muted); stroke-dasharray: 5 4; }
+.diagram .good { stroke: var(--link); stroke-width: 2.5; }
+.diagram .t { fill: var(--text); font-size: 16px; font-weight: 700; }
+.diagram .s { fill: var(--muted); font-size: 14.5px; }
+.diagram .q { fill: var(--text); font-size: 14px; font-style: italic; }
+.diagram .arrow { fill: none; }
+.diagram .chipv { fill: var(--muted); font-size: 13.5px; }
+.diagram .lbl { font-family: var(--mono); font-size: 12px; letter-spacing: 0.1em; fill: var(--accent); }
+.diagram .lbl.muted { fill: var(--muted); }
+.diagram .arrow, .diagram .rule { stroke: var(--muted); stroke-width: 1.5; }
+.diagram .rule { stroke: var(--rule); }
+.diagram .head { fill: var(--muted); }
+.diagram .chip { fill: none; stroke: var(--rule); stroke-width: 1.5; }
+.diagram .chipk, .diagram .cite { font-family: var(--mono); font-size: 12.5px; font-weight: 700; fill: var(--link); }
+.diagram .seg { stroke-linecap: round; }
+.diagram .seg.good { stroke: var(--link); stroke-width: 8; }
+.diagram .seg.bad { stroke: var(--rule); stroke-width: 8; }
+.diagram .tick { stroke: var(--text); stroke-width: 2; }
+.diagram .dot { fill: var(--accent); stroke: var(--bg); stroke-width: 3; }
+.diagram .ans { fill: var(--accent); font-family: var(--mono); font-size: 13px; font-weight: 700; }
+.diagram .seglbl { font-size: 13.5px; }
+.diagram .seglbl.g { fill: var(--link); font-weight: 700; }
+.diagram .seglbl.b { fill: var(--muted); }

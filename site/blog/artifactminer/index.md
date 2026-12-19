@@ -47,29 +47,9 @@ look like. That ended up as 13 small extractors, almost all plain code
 with no AI involved. The model then gets a short, numbered list of
 facts and has to point to them when it writes.
 
-```
-your repos
-    |
-    v
-13 extractors    plain code, no AI
-    |
-    v
-numbered facts   E1, E2, E3 ...
-    |
-    v
-Qwen 3B          reads the facts
-    |
-    v
-LFM 1.2B         writes the draft
-    |
-    v
-you              "that bit is wrong"
-    |
-    v
-LFM 1.2B         polishes, cites facts
-```
+[Diagram] Before: raw code went straight into a 1.2 billion parameter model and came out as a generic, often wrong résumé; bigger models barely helped. After: 13 plain-code extractors turn your repositories into numbered facts. The facts go to two small models: Qwen 3B handles the code side (what did you build?) and passes its findings to LFM 1.2B, which handles the writing side (how should it read?). Out comes a résumé where every bullet cites a fact, polished with your feedback. Example: facts E1 FastAPI endpoints, E2 pytest tests and E3 GitHub Actions become one bullet that cites all three.
 
-The code finds the facts. The models only write.
+Before and after. The code finds the facts, the models only write. (The example facts are illustrative.)
 
 I also split the work up so each model had one job: one reads the
 facts, another writes the draft and then polishes it after you’ve
@@ -115,7 +95,7 @@ The technical details
 - **Models.** Qwen2.5-Coder-3B-Instruct for fact extraction, Liquid AI’s LFM2.5-1.2B-Instruct for drafting and polishing, both as quantised GGUF files.
 - **Extractors.** README, commits (regex classifier with a model fallback for ambiguous ones), directory structure, code constructs, project type, Git statistics, test ratio, commit quality, cross-module breadth, enriched constructs, import graph, config fingerprint, and an optional model-based reasoning pass.
 - **Output control.** GBNF grammars for structure, plus JSON Schema. Facts carry IDs that the generated bullets cite.
-- **Cloud mode.** Pi Agent SDK with GitHub Copilot models, exploring the repositories with tools and producing a structured developer profile.
+- **Cloud mode.** Pi Agent SDK with GitHub Copilot models (picked because Copilot has a generous free tier for students, so everyone could use it), exploring the repositories with tools and producing a structured developer profile.
 
 If you want the full picture, the
 [architecture notes](https://github.com/COSC-499-W2025/capstone-project-team-1/blob/experimental-llamacpp-v3/docs/resume-v3-architecture.md)

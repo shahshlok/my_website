@@ -23,6 +23,11 @@ def convert(page: Path) -> str:
     soup = BeautifulSoup(page.read_text(), "html.parser")
     for node in soup.select('[aria-hidden="true"], .skip-link'):
         node.decompose()
+    for svg in soup.select('svg[role="img"]'):
+        # Diagrams: keep their description, not the mashed-together label text.
+        p = soup.new_tag("p")
+        p.string = "[Diagram] " + svg.get("aria-label", "")
+        svg.replace_with(p)
     main = soup.find("main")
     for dl in main.find_all("dl"):  # Pandoc-style ":" lists are not portable Markdown
         ul = soup.new_tag("ul")
