@@ -18,7 +18,7 @@ Every page has a Markdown copy at the same path ending in `index.md`. Prefer tho
 ## Other work
 
 - DXFactor (GenAI intern, summer 2025): evaluation harness with 24 synthetic personas, five scenarios, LLM-as-judge grading over 300+ multi-turn runs (about 80% less manual QA); multi-agent research tool for franchise decisions with code-checked numbers.
-- ArtifactMiner (UBC Honours capstone, 2025 to 2026): offline code comprehension with small local models in under 8 GB of RAM; 13 deterministic extractors and citation validation make every claim traceable.
+- [ArtifactMiner](https://shahshlok.com/blog/artifactminer/index.md) (UBC Honours capstone, 2025 to 2026, team of six): résumés generated offline from Git repositories by small local models (Qwen2.5-Coder-3B, LFM2.5-1.2B) on llama.cpp; 13 mostly deterministic extractors compile cited facts, grammar-constrained decoding fixes the output shape. Write-up: "The model was never the problem" (May 2026).
 - [vim-coach.nvim](https://github.com/shahshlok/vim-coach.nvim): searchable Vim command reference, about 120 GitHub stars.
 
 ## Profiles

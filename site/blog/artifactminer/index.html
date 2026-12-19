@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>The model was never the problem · Shlok Shah</title>
+    <meta name="description" content="For my capstone I tried to make a 1.2B model write résumés from Git repositories, offline, on a student laptop. Better models didn’t help. Better inputs did.">
+    <link rel="canonical" href="https://shahshlok.com/blog/artifactminer/">
+    <link rel="icon" href="/favicon.ico?v=6" sizes="32x32">
+    <link rel="icon" href="/assets/favicon-door-16.png?v=6" type="image/png" sizes="16x16">
+    <link rel="icon" href="/assets/favicon-door-32.png?v=6" type="image/png" sizes="32x32">
+    <link rel="icon" href="/assets/favicon-door-512.png?v=6" type="image/png" sizes="512x512">
+    <link rel="icon" href="/assets/favicon-door.svg?v=7" type="image/svg+xml">
+    <link rel="icon" href="/assets/favicon-door-dark-32.png?v=7" type="image/png" sizes="32x32" media="(prefers-color-scheme: dark)">
+    <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=6" sizes="180x180">
+    <link rel="alternate" type="text/markdown" href="/blog/artifactminer/index.md" title="This page as Markdown">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="The model was never the problem · Shlok Shah">
+    <meta property="og:description" content="For my capstone I tried to make a 1.2B model write résumés from Git repositories, offline, on a student laptop. Better models didn’t help. Better inputs did.">
+    <meta property="og:url" content="https://shahshlok.com/blog/artifactminer/">
+    <meta property="article:published_time" content="2026-05-06">
+    <link rel="preload" href="/assets/fonts/atkinson-next.woff2" as="font" type="font/woff2" crossorigin>
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem("theme");
+          if (t === "light" || t === "dark") document.documentElement.dataset.theme = t;
+        } catch (e) {}
+      })();
+    </script>
+    <link rel="stylesheet" href="/assets/style.css?v=4a7df1f1">
+  </head>
+  <body>
+    <!--email_off-->
+    <a class="skip-link" href="#content">Skip to content</a>
+    <div class="page">
+      <header class="site-header">
+        <a class="home" href="/">
+          <svg class="door" viewBox="0 0 28 28" width="28" height="28" aria-hidden="true" focusable="false"><rect class="frame" x="5" y="1.5" width="18" height="25" rx="1" fill="#16181d"/><rect class="room" x="7.5" y="4" width="13" height="22.5" fill="#050608"/><polygon class="light" points="8,26.5 20.5,26.5 26,28 4,28" fill="#ffd36b"/><g class="leaf"><polygon points="7.5,4 14,5.6 14,24.9 7.5,26.5" fill="#f3efe6"/><circle cx="12.6" cy="15.4" r=".75" fill="#16181d"/></g></svg>
+          Shlok Shah
+        </a>
+        <nav aria-label="Primary">
+          <a href="/#research">Research</a>
+          <a href="/blog/">Writing</a>
+          <a href="mailto:hi@shahshlok.com">Email</a>
+          <button class="theme-toggle" type="button" hidden>Theme: system</button>
+        </nav>
+      </header>
+
+      <main id="content">
+        <article class="article">
+        <header class="article-header">
+          <h1>The model was never the problem</h1>
+          <p class="article-meta">May 6, 2026</p>
+          <p class="article-dek">For my capstone I tried to make a 1.2B model write résumés from Git repositories, offline, on a student laptop. Better models didn’t help. Better inputs did.</p>
+        </header>
+        <div class="article-body">
+          <h2>What we built</h2>
+          <p>
+            ArtifactMiner reads your Git repositories, figures out what you
+            personally wrote, and turns that into a résumé. It was our honours
+            capstone at UBC Okanagan, built by a team of six.
+          </p>
+          <p>
+            My part: make it run <strong>offline, on a normal student laptop</strong>,
+            so nobody’s private code has to leave their machine. That meant small
+            models (1 to 3 billion parameters).
+          </p>
+
+          <h2>What went wrong first</h2>
+          <ul>
+            <li><strong>Small models are bad at structure.</strong> My first test with a 1.2B model couldn’t reliably produce JSON. My log that week says local generation was “looking increasingly unlikely”.</li>
+            <li><strong>Ollama was heavy.</strong> About 1.5 GB of RAM used while idle, 5 to 15 second cold starts, and no clean way to unload a model from code.</li>
+            <li><strong>Feeding in raw code gave bad résumés.</strong> Generic, often wrong, sometimes made up. Trying bigger models barely helped.</li>
+          </ul>
+
+          <h2>How I fixed it</h2>
+          <ul>
+            <li><strong>Stopped sending code.</strong> 13 extractors (mostly plain code, no model) pull out the facts first: README, commits, file structure, imports, tests, config. The model gets a short list of facts instead of a pile of files.</li>
+            <li><strong>One model per job.</strong> Qwen2.5-Coder-3B reads the facts. LFM2.5-1.2B writes the draft. You give feedback, and it polishes.</li>
+            <li><strong>Forced the format.</strong> Grammar-constrained decoding, so the model literally can’t output broken structure. Asking nicely had already failed.</li>
+            <li><strong>Swapped the runtime.</strong> llama.cpp’s <code>llama-server</code>, run and managed by the app: starts on demand, reuses itself, restarts to switch models, shuts down when done.</li>
+          </ul>
+
+          <h2>The interesting bit</h2>
+          <p>
+            The model was never the problem. The input was. Once the code did the
+            fact-finding and the model only did the writing, a 1.2B model was good
+            enough. Anything that has to be right never gets left to the model.
+          </p>
+          <p>
+            I built the first version over the February reading break. The team
+            liked it enough to make it the core of the app, and I led porting it in
+            through March. I also built a cloud mode (Pi Agent SDK and GitHub
+            Copilot) for people who don’t mind their code leaving the laptop.
+          </p>
+
+          <h2>Caveats</h2>
+          <ul>
+            <li>Making the model cite a fact doesn’t make the sentence faithful to it. Made-up claims got rarer and easier to trace, not impossible.</li>
+          </ul>
+
+          <h2>More</h2>
+          <ul>
+            <li><a href="https://github.com/COSC-499-W2025/capstone-project-team-1/blob/experimental-llamacpp-v3/docs/resume-v3-architecture.md">How the pipeline works</a> (architecture notes)</li>
+            <li><a href="https://github.com/COSC-499-W2025/capstone-project-team-1/pull/383">The pipeline PR</a>, with setup instructions</li>
+            <li><a href="https://github.com/COSC-499-W2025/capstone-project-team-1">The team repository</a></li>
+          </ul>
+        </div>
+        <p><a href="/blog/">← All writing</a></p>
+      </article>
+      </main>
+
+      <footer class="site-footer">
+        <p>
+          <a href="mailto:hi@shahshlok.com">hi@shahshlok.com</a> ·
+          <a href="https://scholar.google.ca/citations?user=i655dpoAAAAJ">Google Scholar</a> ·
+          <a href="https://github.com/shahshlok">GitHub</a> ·
+          <a href="https://www.linkedin.com/in/shloktejasshah/">LinkedIn</a> ·
+          <a href="https://orcid.org/0009-0000-8404-3216">ORCID</a>
+        </p>
+        <p>
+          <a href="/blog/artifactminer/index.md">This page as Markdown</a> ·
+          <a href="/llms.txt">llms.txt</a> · Toronto
+        </p>
+      </footer>
+    </div>
+      <!--/email_off-->
+    <script>
+      (function () {
+        var b = document.querySelector(".theme-toggle");
+        if (!b) return;
+        var order = ["system", "light", "dark"];
+        var root = document.documentElement;
+        function show(t) {
+          b.textContent = "Theme: " + t;
+          b.setAttribute("aria-label", "Theme: " + t + ". Click to change.");
+        }
+        show(root.dataset.theme || "system");
+        b.hidden = false;
+        b.addEventListener("click", function () {
+          var next = order[(order.indexOf(root.dataset.theme || "system") + 1) % 3];
+          if (next === "system") delete root.dataset.theme;
+          else root.dataset.theme = next;
+          try {
+            if (next === "system") localStorage.removeItem("theme");
+            else localStorage.setItem("theme", next);
+          } catch (e) {}
+          show(next);
+        });
+      })();
+    </script>
+  </body>
+</html>

@@ -71,7 +71,7 @@ Kept the way I keep my flying log: what, where, and anything worth a remark.
 | 2026-07 | BlueDot Impact | Technical AI Safety course. |
 | 2026-06 | ICL, SIGCSE | Two first-author papers accepted in the same week (more or less). |
 | 2026-05 | UBC Okanagan | Honours BSc in Computer Science, done. |
-| 2025–26 | ArtifactMiner | Honours capstone. Small local models explaining a codebase offline in under 8 GB of RAM. The model does the writing, the code does anything that has to be right. |
+| 2025–26 | [ArtifactMiner](https://shahshlok.com/blog/artifactminer/) | Honours capstone. Small local models explaining a codebase offline in under 8 GB of RAM. The model does the writing, the code does anything that has to be right. |
 | 2025-07 | [vim-coach.nvim](https://github.com/shahshlok/vim-coach.nvim) | A Neovim plugin that explains when to use each Vim command. About 120 stars. |
 | 2025-06 | DXFactor | GenAI intern. Built the team’s eval harness: 24 synthetic personas, five scenarios, an LLM judge over 300+ multi-turn runs (about 80% less manual QA). |
 | 2022-09 | UBC Okanagan | Started Computer Science, in Kelowna. |
