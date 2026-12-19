@@ -10,22 +10,56 @@
     <link rel="icon" href="/assets/favicon-door-32.png?v=6" type="image/png" sizes="32x32">
     <link rel="icon" href="/assets/favicon-door-512.png?v=6" type="image/png" sizes="512x512">
     <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=6" sizes="180x180">
+    <link rel="preload" href="/assets/fonts/atkinson-next.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/assets/style.css">
   </head>
   <body>
-    <header class="site-header shell">
-      <a class="wordmark" href="/" aria-label="Shlok Shah, home">
-        <img src="/assets/images/door-wordmark.png" srcset="/assets/images/door-wordmark.png 1x, /assets/images/door-wordmark@2x.png 2x" width="60" height="60" alt="">
-      </a>
-    </header>
-    <main class="error-page shell">
-      <div>
-        <p class="eyebrow">404</p>
-        <h1>Nothing here yet.</h1>
-        <p class="page-intro">The page may have moved, or the idea may still be in progress.</p>
-        <p><a class="button-link" href="/">Return home</a></p>
-      </div>
-    </main>
-    <footer class="site-footer shell"><p>© 2026 Shlok Shah</p></footer>
+    <a class="skip-link" href="#content">Skip to content</a>
+    <div class="page">
+      <header class="site-header">
+        <a class="home" href="/">
+          <svg class="door" viewBox="0 0 28 28" width="28" height="28" aria-hidden="true" focusable="false"><rect x="5" y="1.5" width="18" height="25" rx="1" fill="#16181d"/><rect class="room" x="7.5" y="4" width="13" height="22.5" fill="#050608"/><polygon class="light" points="8,26.5 20.5,26.5 26,28 4,28" fill="#ffd36b"/><g class="leaf"><polygon points="7.5,4 14,5.6 14,24.9 7.5,26.5" fill="#f3efe6"/><circle cx="12.6" cy="15.4" r=".75" fill="#16181d"/></g></svg>
+          Shlok Shah
+        </a>
+        <nav aria-label="Primary">
+          <a href="/#research">Research</a>
+          <a href="/blog/">Writing</a>
+          <a href="mailto:hi@shahshlok.com">Email</a>
+        </nav>
+      </header>
+
+      <main id="content">
+        <figure>
+          <pre role="img" aria-label="An open door with nothing behind it"> ___________________
+|  _______________  |
+| |\              | |
+| | \             | |
+| |  |            | |
+| |  |            | |
+| | o|            | |
+| |  |            | |
+| |  |            | |
+| | /             | |
+| |/______________| |
+|___________________|</pre>
+        </figure>
+        <h1>404</h1>
+        <p>Nothing behind this door (unusual, for a black box).</p>
+        <p><a href="/">Home</a> · <a href="/blog/">Writing</a></p>
+      </main>
+
+      <footer class="site-footer">
+        <p>
+          <a href="mailto:hi@shahshlok.com">hi@shahshlok.com</a> ·
+          <a href="https://scholar.google.ca/citations?user=i655dpoAAAAJ">Google Scholar</a> ·
+          <a href="https://github.com/shahshlok">GitHub</a> ·
+          <a href="https://www.linkedin.com/in/shloktejasshah/">LinkedIn</a> ·
+          <a href="https://orcid.org/0009-0000-8404-3216">ORCID</a>
+        </p>
+        <p>
+          <a href="/llms.txt">llms.txt</a> · Toronto
+        </p>
+      </footer>
+    </div>
   </body>
 </html>

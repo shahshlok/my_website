@@ -1,26 +1,29 @@
 # Shlok Shah
 
-> Personal website of Shlok Shah, a computer scientist and AI researcher. It contains his background, research, public profiles, and writing.
+> Shlok Shah runs experiments to find out what actually drives an AI model's answers: change one detail, hold everything else still, measure what moves. Two first-author papers (SIGCSE Virtual 2026, ICL 2026) and an independent value-leakage study. Honours BSc in Computer Science, UBC Okanagan (2026). Based in Toronto. Looking for research engineering and evals work, in Toronto or remote. Contact: hi@shahshlok.com.
 
-## About
+Every page has a Markdown copy at the same path ending in `index.md`. Prefer those.
 
-- [About](https://shahshlok.com/#about): Education, research interests, FAA Private Pilot License, APPI 3 paragliding pilot rating, and IKO Kiteboarder Level 1E.
-- [Public profiles](https://shahshlok.com/): GitHub, LinkedIn, and email links.
+## Pages
+
+- [Home](https://shahshlok.com/index.md): research, findings, other work, and background.
+- [Writing](https://shahshlok.com/blog/index.md): all posts, newest first.
 
 ## Research
 
-- [What I'm researching](https://shahshlok.com/#research): Accepted papers on whether AI systems understand individual students and how an instructor-facing tool can show uncertainty.
-- [Do LLM Student Models Track the Student or the Situation?](https://shahshlok.com/assets/papers/identity-perturbation-sigcse-2026.pdf): SIGCSE Virtual 2026 paper.
-- [Identity perturbation research artifact](https://github.com/shahshlok/llm-student-identity-perturbation): Code and supporting materials.
-- [Towards Belief Attribution with Instructor-Facing LLMs](https://shahshlok.com/assets/papers/belief-attribution-icl-2026.pdf): ICL 2026 paper.
-- [Belief attribution research artifact](https://github.com/shahshlok/belief-attribution-tracer): Code and supporting materials.
+- [Do LLM Student Models Track the Student or the Situation?](https://doi.org/10.1145/3795867.3830982): first author, with Abdallah Mohamed. SIGCSE Virtual 2026 (ACM). Without process history, model predictions for matched students agreed 0.92; the students' real next submissions agreed 0.40. [PDF](https://shahshlok.com/assets/papers/identity-perturbation-sigcse-2026.pdf), [code](https://github.com/shahshlok/llm-student-identity-perturbation).
+- [Towards Belief Attribution with Instructor-Facing LLMs](https://shahshlok.com/assets/papers/belief-attribution-icl-2026.pdf): first author, with Abdallah Mohamed. ICL 2026. 1,200 synthetic Java submissions with 18 misconceptions; best setup reached 87% recall at 85% specificity; most errors were invented bugs in correct programs. [Code](https://github.com/shahshlok/belief-attribution-tracer).
+- [Value leakage in LLM reasoning](https://shahshlok.com/blog/what-changes-when-one-thing-changes/index.md) (August 2026, independent): flipping which side of a bet helped a good cause moved nine models' estimates 15.5% toward the preferred side; traces promising impartiality moved 14.1%. [Code](https://github.com/shahshlok/value-leakage).
 
-## Writing
+## Other work
 
-- [Blog](https://shahshlok.com/blog/): Notes on AI research, building software, and ideas in progress.
-- [What changes when you change just one thing?](https://shahshlok.com/blog/what-changes-when-one-thing-changes/): Published essay on the Donation Bet value-leakage study. Flipping the donation direction moved ten models' estimates, and impartiality claims in their reasoning predicted nothing.
-- [Model Forensics SPAR take-home write-up](https://docs.google.com/document/d/1hfsMzoOixDfeRprlN4hz7UZD2N5J5Wk1DWjwoiWWDME/edit?usp=sharing): Full Google Doc write-up of the value-leakage take-home for Aditya Singh.
+- DXFactor (GenAI intern, summer 2025): evaluation harness with 24 synthetic personas, five scenarios, LLM-as-judge grading over 300+ multi-turn runs (about 80% less manual QA); multi-agent research tool for franchise decisions with code-checked numbers.
+- ArtifactMiner (UBC Honours capstone, 2025 to 2026): offline code comprehension with small local models in under 8 GB of RAM; 13 deterministic extractors and citation validation make every claim traceable.
+- [vim-coach.nvim](https://github.com/shahshlok/vim-coach.nvim): searchable Vim command reference, about 120 GitHub stars.
 
-## Notes for agents
+## Profiles
 
-- The ORCID profile is intentionally not listed on this site yet.
+- [Google Scholar](https://scholar.google.ca/citations?user=i655dpoAAAAJ)
+- [GitHub](https://github.com/shahshlok)
+- [LinkedIn](https://www.linkedin.com/in/shloktejasshah/)
+- [ORCID](https://orcid.org/0009-0000-8404-3216)

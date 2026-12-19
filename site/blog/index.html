@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Blog · Shlok Shah</title>
+    <title>Writing · Shlok Shah</title>
     <meta name="description" content="Notes by Shlok Shah on AI research, how models make decisions, and questions still in progress.">
     <link rel="canonical" href="https://shahshlok.com/blog/">
     <link rel="icon" href="/favicon.ico?v=6" sizes="32x32">
@@ -11,51 +11,56 @@
     <link rel="icon" href="/assets/favicon-door-32.png?v=6" type="image/png" sizes="32x32">
     <link rel="icon" href="/assets/favicon-door-512.png?v=6" type="image/png" sizes="512x512">
     <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=6" sizes="180x180">
-    <link rel="stylesheet" href="/assets/style.css">
+    <link rel="alternate" type="text/markdown" href="/blog/index.md" title="This page as Markdown">
     <meta property="og:type" content="website">
     <meta property="og:title" content="Blog · Shlok Shah">
     <meta property="og:description" content="Notes on AI research, how models make decisions, and questions still in progress.">
     <meta property="og:url" content="https://shahshlok.com/blog/">
+    <link rel="preload" href="/assets/fonts/atkinson-next.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/assets/style.css">
   </head>
   <body>
     <a class="skip-link" href="#content">Skip to content</a>
-    <header class="site-header shell">
-      <a class="wordmark" href="/" aria-label="Shlok Shah, home">
-        <img src="/assets/images/door-wordmark.png" srcset="/assets/images/door-wordmark.png 1x, /assets/images/door-wordmark@2x.png 2x" width="60" height="60" alt="">
-      </a>
-      <nav aria-label="Primary navigation">
-        <a href="/#about">About</a>
-        <a href="/#research">Research</a>
-        <a href="/blog/" aria-current="page">Blog</a>
-      </nav>
-    </header>
-
-    <main id="content">
-      <header class="page-header shell">
-        <h1>Where unfinished ideas live.</h1>
-        <p class="page-intro">
-          Essays on AI research, how models make decisions, and questions worth following
-          before they have neat answers.
-        </p>
+    <div class="page">
+      <header class="site-header">
+        <a class="home" href="/">
+          <svg class="door" viewBox="0 0 28 28" width="28" height="28" aria-hidden="true" focusable="false"><rect x="5" y="1.5" width="18" height="25" rx="1" fill="#16181d"/><rect class="room" x="7.5" y="4" width="13" height="22.5" fill="#050608"/><polygon class="light" points="8,26.5 20.5,26.5 26,28 4,28" fill="#ffd36b"/><g class="leaf"><polygon points="7.5,4 14,5.6 14,24.9 7.5,26.5" fill="#f3efe6"/><circle cx="12.6" cy="15.4" r=".75" fill="#16181d"/></g></svg>
+          Shlok Shah
+        </a>
+        <nav aria-label="Primary">
+          <a href="/#research">Research</a>
+          <a href="/blog/">Writing</a>
+          <a href="mailto:hi@shahshlok.com">Email</a>
+        </nav>
       </header>
 
-      <section class="blog-list shell" aria-label="Blog posts">
-        <div class="post-list">
-          <article class="post-preview">
-            <h2><a href="/blog/what-changes-when-one-thing-changes/">What changes when you change just one thing?</a></h2>
-            <p>Flipping one detail of a bet moved ten models’ estimates toward the side they preferred. Their promises of fairness predicted nothing.</p>
-          </article>
-        </div>
-      </section>
-    </main>
+      <main id="content">
+        <h1>Writing</h1>
+        <p>Longer write-ups of experiments, newest first.</p>
+        <ol class="dated">
+          <li>
+            <p class="when meta"><time datetime="2026-08-31">2026-08-31</time></p>
+            <div>
+              <h2 class="entry-title"><a href="/blog/what-changes-when-one-thing-changes/">Is the reasoning lying, or just incomplete?</a></h2>
+              <p>Flipping which side of a bet helped a good cause moved nine models’ estimates 15.5% toward the side they preferred. Traces that promised to be impartial moved almost as much (14.1%).</p>
+            </div>
+          </li>
+        </ol>
+      </main>
 
-    <footer class="site-footer shell">
-      <p>© 2026 Shlok Shah</p>
-      <div class="footer-links">
-        <a href="https://github.com/shahshlok">GitHub</a>
-        <a href="https://www.linkedin.com/in/shloktejasshah/">LinkedIn</a>
-        <a href="mailto:hi@shahshlok.com">Email</a>
-      </div>
-    </footer>
+      <footer class="site-footer">
+        <p>
+          <a href="mailto:hi@shahshlok.com">hi@shahshlok.com</a> ·
+          <a href="https://scholar.google.ca/citations?user=i655dpoAAAAJ">Google Scholar</a> ·
+          <a href="https://github.com/shahshlok">GitHub</a> ·
+          <a href="https://www.linkedin.com/in/shloktejasshah/">LinkedIn</a> ·
+          <a href="https://orcid.org/0009-0000-8404-3216">ORCID</a>
+        </p>
+        <p>
+          <a href="/blog/index.md">This page as Markdown</a> ·
+          <a href="/llms.txt">llms.txt</a> · Toronto
+        </p>
+      </footer>
+    </div>
   </body>
 </html>
