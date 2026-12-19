@@ -13,6 +13,12 @@ shouldn’t).
 
 ![Shlok climbing into a small plane on the ramp at sunset, under an orange sky](https://shahshlok.com/assets/images/sunset-plane.jpg)
 
+## Some things about me
+
+- I grew up in Ahmedabad, studied in Kelowna, and moved to Toronto in December 2026.
+- I fly small planes, paraglide and kiteboard, so a lot of my weekends are negotiations with the wind.
+- I speak English, Gujarati and Hindi (and enough Lua to write a Neovim plugin).
+
 ## Research
 
 1. SIGCSE 2026
@@ -73,12 +79,6 @@ Kept the way I keep my flying log: what, where, and anything worth a remark.
 | 2022-09 | UBC Okanagan | Started Computer Science, in Kelowna. |
 | 2021-01 | Cessna 172 | FAA private pilot licence, January to April 2021. Before my driver’s licence (I’m told that’s the wrong order). |
 | 2020-10 | Paraglider | Learned to paraglide. |
-
-## Some things about me
-
-- I grew up in Ahmedabad, studied in Kelowna, and moved to Toronto in December 2026.
-- I fly small planes, paraglide and kiteboard, so a lot of my weekends are negotiations with the wind.
-- I speak English, Gujarati and Hindi (and enough Lua to write a Neovim plugin).
 
 ## Contact
 
