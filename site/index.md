@@ -11,8 +11,6 @@ shouldn’t).
 
 ![Shlok Shah smiling, wearing a sweater, in a snowy forest](https://shahshlok.com/assets/images/shlok-shah-headshot.jpg)
 
-![Shlok climbing into a small plane on the ramp at sunset, under an orange sky](https://shahshlok.com/assets/images/sunset-plane.jpg)
-
 ## Some things about me
 
 - I grew up in Ahmedabad, studied in Kelowna, and moved to Toronto in December 2026.
