@@ -29,6 +29,7 @@
   --rule: #e4e6ea;
   --link: #1f4fd1;
   --accent: #c2410c;
+  --door-frame: #16181d;
   --sans: "Atkinson Hyperlegible Next", system-ui, -apple-system, "Segoe UI", sans-serif;
   --mono: "Atkinson Hyperlegible Mono", ui-monospace, Menlo, monospace;
   color-scheme: light;
@@ -138,6 +139,31 @@ img {
   top: 1rem;
 }
 
+/* Dark theme: follows the system unless the visitor picks one. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+  --bg: #131416;
+  --text: #e7e8ea;
+  --muted: #9ea3ac;
+  --rule: #2a2d33;
+  --link: #8daeff;
+  --accent: #fb923c;
+  --door-frame: #e7e8ea;
+  color-scheme: dark;
+  }
+}
+
+:root[data-theme="dark"] {
+  --bg: #131416;
+  --text: #e7e8ea;
+  --muted: #9ea3ac;
+  --rule: #2a2d33;
+  --link: #8daeff;
+  --accent: #fb923c;
+  --door-frame: #e7e8ea;
+  color-scheme: dark;
+}
+
 /* Header */
 
 .site-header {
@@ -167,6 +193,10 @@ img {
   height: 28px;
   flex: none;
   overflow: visible;
+}
+
+.door .frame {
+  fill: var(--door-frame);
 }
 
 .door .leaf {
@@ -499,4 +529,30 @@ pre {
 /* ASCII figures (404 door, post figure) carry the one warm accent. */
 pre[role="img"] {
   color: var(--accent);
+}
+
+/* Theme switch: a plain text button, shown only when JavaScript runs. */
+.theme-toggle {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--link);
+  font: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.15em;
+  cursor: pointer;
+}
+
+.theme-toggle:hover {
+  text-decoration-thickness: 2px;
+}
+
+.theme-toggle:focus-visible {
+  outline: 2px solid var(--link);
+  outline-offset: 2px;
+}
+
+.theme-toggle[hidden] {
+  display: none;
 }
