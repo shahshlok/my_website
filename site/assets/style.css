@@ -55,13 +55,14 @@ body {
 }
 
 .page {
-  max-width: 50rem;
+  max-width: 60rem;
   margin-inline: auto;
   padding: 0 clamp(1.25rem, 4vw, 3rem) 3rem;
 }
 
 .article {
   max-width: 46rem;
+  margin-inline: auto;
 }
 
 a {
