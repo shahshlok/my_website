@@ -557,3 +557,73 @@ pre[role="img"] {
 .theme-toggle[hidden] {
   display: none;
 }
+
+/* ---------- Phones ---------- */
+
+.site-header nav a,
+.theme-toggle {
+  white-space: nowrap;
+}
+
+@media (max-width: 560px) {
+  body {
+    font-size: 18px;
+  }
+
+  .site-header {
+    padding-block: 1.25rem 1.75rem;
+  }
+
+  .site-header nav {
+    flex-wrap: wrap;
+    gap: 0.35rem 0.9rem;
+    font-size: 17px;
+  }
+
+  .hero {
+    gap: 1.25rem;
+    padding-bottom: 0;
+  }
+
+  .hero h1 {
+    margin-bottom: 0.75rem;
+  }
+
+  .hero .lede {
+    font-size: 1.15rem;
+  }
+
+  h2 {
+    margin-top: 2em;
+    font-size: 21px;
+  }
+
+  h3,
+  .dated .entry-title {
+    font-size: 18px;
+  }
+
+  .meta,
+  .logbook caption {
+    font-size: 15px;
+  }
+
+  .logbook {
+    font-size: 16px;
+  }
+
+  .article h1 {
+    font-size: 27px;
+  }
+
+  .article-dek {
+    font-size: 19px;
+  }
+}
+
+@media (max-width: 560px) {
+  /* Shrink ASCII figures to fit the screen instead of scrolling sideways. */
+  .article pre[role="img"] {
+    font-size: min(14px, 3vw);
+  }
+}
