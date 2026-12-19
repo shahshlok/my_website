@@ -15,7 +15,7 @@ Longer write-ups of experiments, newest first.
 
    ## [The model was never the problem](https://shahshlok.com/blog/artifactminer/)
 
-   For my capstone I tried to make a 1.2B model write résumés from Git repositories, offline, on a student laptop. Better models didn’t help. Better inputs did.
+   I wanted tiny AI models to write résumés from your code, offline, on a normal laptop. It didn’t work until I stopped trying better models and started giving them better inputs.
 
 ## Contact
 

@@ -624,3 +624,57 @@ pre[role="img"] {
     font-size: min(14px, 3vw);
   }
 }
+
+/* ---------- Post helpers: TL;DR box and expandable detail ---------- */
+
+.tldr {
+  margin: 0 0 2rem;
+  padding: 1rem 1.25rem;
+  border-left: 3px solid var(--accent);
+  background: color-mix(in srgb, var(--accent) 7%, transparent);
+  border-radius: 0 6px 6px 0;
+}
+
+.tldr strong {
+  display: block;
+  font-family: var(--mono);
+  font-size: 0.75em;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 0.25rem;
+}
+
+.tldr p {
+  margin: 0;
+}
+
+.article details {
+  margin: 2rem 0;
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  padding: 0 1.25rem;
+}
+
+.article summary {
+  cursor: pointer;
+  padding: 0.9rem 0;
+  font-weight: 700;
+}
+
+.article summary:hover {
+  color: var(--link);
+}
+
+.article details[open] summary {
+  border-bottom: 1px solid var(--rule);
+  margin-bottom: 1rem;
+}
+
+.article details ul {
+  padding-left: 1.1rem;
+}
+
+.article details li {
+  margin-bottom: 0.6rem;
+}

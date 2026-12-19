@@ -1,56 +1,127 @@
 <!-- The model was never the problem · Shlok Shah -->
 <!-- Canonical: https://shahshlok.com/blog/artifactminer/ -->
-<!-- Summary: For my capstone I tried to make a 1.2B model write résumés from Git repositories, offline, on a student laptop. Better models didn’t help. Better inputs did. -->
+<!-- Summary: I wanted tiny AI models to write résumés from your code, offline, on a normal laptop. It didn’t work until I stopped trying better models and started giving them better inputs. -->
 
 # The model was never the problem
 
 May 6, 2026
 
-For my capstone I tried to make a 1.2B model write résumés from Git repositories, offline, on a student laptop. Better models didn’t help. Better inputs did.
+I wanted tiny AI models to write résumés from your code, offline, on a normal laptop. It didn’t work until I stopped trying better models and started giving them better inputs.
 
-## What we built
+**TL;DR**
 
-ArtifactMiner reads your Git repositories, figures out what you
-personally wrote, and turns that into a résumé. It was our honours
-capstone at UBC Okanagan, built by a team of six.
+For our capstone I built the part of ArtifactMiner that writes a résumé from your Git history using small AI models running on your own laptop. Swapping in better models didn’t fix the bad output. Doing the fact-finding in plain code, and only letting the model write the sentences, did.
 
-My part: make it run **offline, on a normal student laptop**,
-so nobody’s private code has to leave their machine. That meant small
-models (1 to 3 billion parameters).
+Most CS students have years of projects sitting in Git and almost no
+memory of what they did in them. Ask for a résumé and you get “worked
+on a web app”. ArtifactMiner was our honours capstone at UBC Okanagan
+(a team of six), and the idea was simple: point it at your
+repositories, let it work out what you personally wrote, and have it
+write the résumé from that.
 
-## What went wrong first
+My job was to make it run locally. People’s code can be private, and
+I didn’t want anyone’s code leaving their laptop just to get a résumé
+out of it. That meant small models, the kind that fit on a student
+laptop (tiny next to the models behind ChatGPT or Claude).
 
-- **Small models are bad at structure.** My first test with a 1.2B model couldn’t reliably produce JSON. My log that week says local generation was “looking increasingly unlikely”.
-- **Ollama was heavy.** About 1.5 GB of RAM used while idle, 5 to 15 second cold starts, and no clean way to unload a model from code.
-- **Feeding in raw code gave bad résumés.** Generic, often wrong, sometimes made up. Trying bigger models barely helped.
+## It almost didn’t work
 
-## How I fixed it
+In January I asked a 1.2 billion parameter model for structured
+output about a repository, and it couldn’t reliably give
+me valid JSON. My log that week says local generation was “looking
+increasingly unlikely”.
 
-- **Stopped sending code.** 13 extractors (mostly plain code, no model) pull out the facts first: README, commits, file structure, imports, tests, config. The model gets a short list of facts instead of a pile of files.
-- **One model per job.** Qwen2.5-Coder-3B reads the facts. LFM2.5-1.2B writes the draft. You give feedback, and it polishes.
-- **Forced the format.** Grammar-constrained decoding, so the model literally can’t output broken structure. Asking nicely had already failed.
-- **Swapped the runtime.** llama.cpp’s `llama-server`, run and managed by the app: starts on demand, reuses itself, restarts to switch models, shuts down when done.
+Even when it worked, the résumés were bad. We were feeding raw code to
+the model and getting back generic, often wrong, sometimes made-up
+bullet points. My first instinct was that the model was too small, so
+I tried a bunch of others. It barely helped.
 
-## The interesting bit
+## So I stopped sending code
 
-The model was never the problem. The input was. Once the code did the
-fact-finding and the model only did the writing, a 1.2B model was good
-enough. Anything that has to be right never gets left to the model.
+The problem wasn’t the model, it was what we were handing it. A pile
+of source files is a lot to ask a small model to make sense of.
+
+So I wrote code to find the facts first: what the README says, what
+the commits show, which files you touched, what the tests and config
+look like. That ended up as 13 small extractors, almost all plain code
+with no AI involved. The model then gets a short, numbered list of
+facts and has to point to them when it writes.
+
+```
+your repos
+    |
+    v
+13 extractors    plain code, no AI
+    |
+    v
+numbered facts   E1, E2, E3 ...
+    |
+    v
+Qwen 3B          reads the facts
+    |
+    v
+LFM 1.2B         writes the draft
+    |
+    v
+you              "that bit is wrong"
+    |
+    v
+LFM 1.2B         polishes, cites facts
+```
+
+The code finds the facts. The models only write.
+
+I also split the work up so each model had one job: one reads the
+facts, another writes the draft and then polishes it after you’ve
+given feedback. And where the output had to have a fixed shape, I
+stopped asking nicely and used grammar-constrained decoding, which
+makes it impossible for the model to produce anything that breaks the
+format.
+
+The rule I ended up with: the code finds the facts, the model writes
+the sentences. Anything that has to be right never gets left to the
+model.
+
+## The unglamorous part
+
+Getting a model to run reliably on someone else’s laptop was its own
+fight. Ollama kept about 1.5 GB of memory busy even when idle and gave
+us no clean way to unload a model. So I ended up running llama.cpp’s
+server myself, managed by the app: it starts when you need it, gets
+reused, restarts to switch models, and shuts down when you’re done.
+Nobody will ever notice it, which is the point.
 
 I built the first version over the February reading break. The team
-liked it enough to make it the core of the app, and I led porting it in
-through March. I also built a cloud mode (Pi Agent SDK and GitHub
-Copilot) for people who don’t mind their code leaving the laptop.
+liked it enough to make it the core of the app, and I led bringing it
+in through March. I also built a cloud mode, where an agent explores
+your repositories with tools, for people who don’t mind their code
+leaving the laptop.
 
-## Caveats
+## What I’d still be careful about
 
-- Making the model cite a fact doesn’t make the sentence faithful to it. Made-up claims got rarer and easier to trace, not impossible.
+Pointing to a fact isn’t the same as being faithful to it. A bullet
+can cite “tests written with pytest” and still oversell what those
+tests do. The setup made invented claims rarer and much easier to
+trace, not impossible.
 
-## More
+This was the project where I first saw how much of a model’s
+reliability lives outside the model. It’s a big part of why my
+research now asks the same question from the other side: what actually
+produced a model’s answer, as opposed to what it says.
 
-- [How the pipeline works](https://github.com/COSC-499-W2025/capstone-project-team-1/blob/experimental-llamacpp-v3/docs/resume-v3-architecture.md) (architecture notes)
-- [The pipeline PR](https://github.com/COSC-499-W2025/capstone-project-team-1/pull/383), with setup instructions
-- [The team repository](https://github.com/COSC-499-W2025/capstone-project-team-1)
+The technical details
+
+- **Runtime.** Ollama first (about 1.5 GB idle, 5 to 15 second cold starts, no programmatic unload), then llama-cpp-python (per-platform C++ builds), then `llama-server` as a managed subprocess behind the OpenAI SDK, with health checks, process reuse, model-switch restarts and crash detection.
+- **Models.** Qwen2.5-Coder-3B-Instruct for fact extraction, Liquid AI’s LFM2.5-1.2B-Instruct for drafting and polishing, both as quantised GGUF files.
+- **Extractors.** README, commits (regex classifier with a model fallback for ambiguous ones), directory structure, code constructs, project type, Git statistics, test ratio, commit quality, cross-module breadth, enriched constructs, import graph, config fingerprint, and an optional model-based reasoning pass.
+- **Output control.** GBNF grammars for structure, plus JSON Schema. Facts carry IDs that the generated bullets cite.
+- **Cloud mode.** Pi Agent SDK with GitHub Copilot models, exploring the repositories with tools and producing a structured developer profile.
+
+If you want the full picture, the
+[architecture notes](https://github.com/COSC-499-W2025/capstone-project-team-1/blob/experimental-llamacpp-v3/docs/resume-v3-architecture.md)
+walk through the pipeline stage by stage, and
+[the pipeline PR](https://github.com/COSC-499-W2025/capstone-project-team-1/pull/383)
+has setup instructions if you want to run it.
 
 [← All writing](https://shahshlok.com/blog/)
 
