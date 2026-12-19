@@ -449,7 +449,7 @@ pre {
 
 .logbook th,
 .logbook td {
-  padding: 0.55rem 0.75rem 0.55rem 0;
+  padding: 0.55rem 1.75rem 0.55rem 0;
   border-bottom: 1px solid var(--rule);
   text-align: left;
   vertical-align: top;
@@ -461,6 +461,11 @@ pre {
   font-size: 13px;
   font-weight: 400;
   letter-spacing: 0.04em;
+}
+
+.logbook th:last-child,
+.logbook td:last-child {
+  padding-right: 0;
 }
 
 .logbook td:first-child,
